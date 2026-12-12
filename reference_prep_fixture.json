@@ -1,0 +1,41 @@
+{
+  "size": 384,
+  "pixels_per_mm": 2.5,
+  "origin_mm": [
+    0,
+    0,
+    0
+  ],
+  "views": {
+    "front": {
+      "file": "front.png",
+      "background_rgb": [
+        24,
+        35,
+        48
+      ],
+      "threshold": 40,
+      "min_component_px": 10
+    },
+    "side": {
+      "file": "side.png",
+      "background_rgb": [
+        24,
+        35,
+        48
+      ],
+      "threshold": 40,
+      "min_component_px": 10
+    },
+    "top": {
+      "file": "top.png",
+      "background_rgb": [
+        24,
+        35,
+        48
+      ],
+      "threshold": 40,
+      "min_component_px": 10
+    }
+  }
+}

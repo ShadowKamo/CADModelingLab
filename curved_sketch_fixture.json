@@ -1,0 +1,127 @@
+{
+  "units": "mm",
+  "description": "Decorative industrial cover profiles with circular and freeform curves",
+  "steps": [
+    {
+      "id": "arc_plate",
+      "op": "extrude_profile",
+      "height": 8,
+      "profile": {
+        "kind": "path",
+        "start": [
+          -30,
+          -18
+        ],
+        "segments": [
+          {
+            "kind": "line",
+            "to": [
+              20,
+              -18
+            ]
+          },
+          {
+            "kind": "arc",
+            "through": [
+              38,
+              0
+            ],
+            "to": [
+              20,
+              18
+            ]
+          },
+          {
+            "kind": "line",
+            "to": [
+              -30,
+              18
+            ]
+          },
+          {
+            "kind": "arc",
+            "through": [
+              -42,
+              0
+            ],
+            "to": [
+              -30,
+              -18
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "spline_plate",
+      "op": "extrude_profile",
+      "height": 6,
+      "profile": {
+        "kind": "path",
+        "start": [
+          -30,
+          -15
+        ],
+        "segments": [
+          {
+            "kind": "line",
+            "to": [
+              25,
+              -15
+            ]
+          },
+          {
+            "kind": "spline",
+            "points": [
+              [
+                35,
+                -7
+              ],
+              [
+                38,
+                4
+              ],
+              [
+                25,
+                19
+              ],
+              [
+                5,
+                23
+              ],
+              [
+                -15,
+                20
+              ],
+              [
+                -30,
+                15
+              ]
+            ]
+          },
+          {
+            "kind": "line",
+            "to": [
+              -30,
+              -15
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "spline_pos",
+      "op": "translate",
+      "source": "spline_plate",
+      "offset": [
+        100,
+        0,
+        0
+      ]
+    }
+  ],
+  "outputs": {
+    "arc_cover": "arc_plate",
+    "curved_cover": "spline_pos"
+  }
+}

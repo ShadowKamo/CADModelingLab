@@ -1,0 +1,111 @@
+{
+  "size": 384,
+  "pixels_per_mm": 2.5,
+  "origin_mm": [
+    0,
+    0,
+    0
+  ],
+  "passes": 4,
+  "min_iou": 0.96,
+  "recipe": {
+    "units": "mm",
+    "steps": [
+      {
+        "id": "panel",
+        "op": "box",
+        "size": [
+          94,
+          90,
+          18
+        ],
+        "vertical_fillet": 3
+      },
+      {
+        "id": "label",
+        "op": "box",
+        "size": [
+          72,
+          38,
+          3
+        ],
+        "vertical_fillet": 5
+      },
+      {
+        "id": "label_pos",
+        "op": "translate",
+        "source": "label",
+        "offset": [
+          0,
+          0,
+          9.5
+        ]
+      },
+      {
+        "id": "finished",
+        "op": "union",
+        "left": "panel",
+        "right": "label_pos"
+      }
+    ],
+    "outputs": {
+      "decorative_control_panel": "finished"
+    }
+  },
+  "parameters": [
+    {
+      "path": [
+        "steps",
+        0,
+        "size",
+        0
+      ],
+      "min": 86,
+      "max": 124,
+      "step": 8
+    },
+    {
+      "path": [
+        "steps",
+        0,
+        "size",
+        1
+      ],
+      "min": 64,
+      "max": 98,
+      "step": 8
+    },
+    {
+      "path": [
+        "steps",
+        0,
+        "size",
+        2
+      ],
+      "min": 16,
+      "max": 32,
+      "step": 4
+    },
+    {
+      "path": [
+        "steps",
+        0,
+        "vertical_fillet"
+      ],
+      "min": 2,
+      "max": 12,
+      "step": 4
+    },
+    {
+      "path": [
+        "steps",
+        2,
+        "offset",
+        2
+      ],
+      "min": 8,
+      "max": 15,
+      "step": 1
+    }
+  ]
+}

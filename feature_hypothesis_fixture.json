@@ -1,0 +1,196 @@
+{
+  "size": 384,
+  "pixels_per_mm": 2.5,
+  "origin_mm": [
+    0,
+    0,
+    0
+  ],
+  "recipe": {
+    "units": "mm",
+    "steps": [
+      {
+        "id": "base",
+        "op": "box",
+        "size": [
+          112,
+          76,
+          24
+        ],
+        "vertical_fillet": 8
+      }
+    ],
+    "outputs": {
+      "decorative_panel": "base"
+    }
+  },
+  "training_views": [
+    "front",
+    "top"
+  ],
+  "min_iou": 0.98,
+  "max_candidates": 32,
+  "ambiguity_iou": 0.0001,
+  "groups": [
+    {
+      "name": "base_edge",
+      "options": [
+        {
+          "name": "sharp",
+          "edits": [
+            {
+              "path": [
+                "steps",
+                0,
+                "vertical_fillet"
+              ],
+              "value": 0
+            }
+          ]
+        },
+        {
+          "name": "rounded",
+          "edits": [
+            {
+              "path": [
+                "steps",
+                0,
+                "vertical_fillet"
+              ],
+              "value": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "top_feature",
+      "options": [
+        {
+          "name": "flat",
+          "append_steps": [
+            {
+              "id": "visible",
+              "op": "translate",
+              "source": "base",
+              "offset": [
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "outputs": {
+            "decorative_panel": "visible"
+          }
+        },
+        {
+          "name": "rectangular_badge",
+          "append_steps": [
+            {
+              "id": "raised",
+              "op": "box",
+              "size": [
+                72,
+                38,
+                3
+              ],
+              "vertical_fillet": 5
+            },
+            {
+              "id": "raised_pos",
+              "op": "translate",
+              "source": "raised",
+              "offset": [
+                0,
+                0,
+                12.5
+              ]
+            },
+            {
+              "id": "visible",
+              "op": "union",
+              "left": "base",
+              "right": "raised_pos"
+            }
+          ],
+          "outputs": {
+            "decorative_panel": "visible"
+          }
+        },
+        {
+          "name": "round_badge",
+          "append_steps": [
+            {
+              "id": "raised",
+              "op": "cylinder",
+              "radius": 25,
+              "height": 3
+            },
+            {
+              "id": "raised_pos",
+              "op": "translate",
+              "source": "raised",
+              "offset": [
+                0,
+                0,
+                11
+              ]
+            },
+            {
+              "id": "visible",
+              "op": "union",
+              "left": "base",
+              "right": "raised_pos"
+            }
+          ],
+          "outputs": {
+            "decorative_panel": "visible"
+          }
+        }
+      ]
+    },
+    {
+      "name": "underside_detail",
+      "options": [
+        {
+          "name": "plain"
+        },
+        {
+          "name": "blind_recess",
+          "append_steps": [
+            {
+              "id": "recess",
+              "op": "box",
+              "size": [
+                24,
+                18,
+                4
+              ],
+              "vertical_fillet": 2
+            },
+            {
+              "id": "recess_pos",
+              "op": "translate",
+              "source": "recess",
+              "offset": [
+                0,
+                0,
+                -12
+              ]
+            },
+            {
+              "id": "recessed",
+              "op": "cut",
+              "left": "visible",
+              "right": "recess_pos"
+            }
+          ],
+          "outputs": {
+            "decorative_panel": "recessed"
+          }
+        }
+      ]
+    }
+  ]
+}

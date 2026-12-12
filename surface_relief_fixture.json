@@ -1,0 +1,15 @@
+{
+  "output": "decorative_panel",
+  "center_surface_mm": [
+    0,
+    0,
+    14
+  ],
+  "count": 5,
+  "length_mm": 48,
+  "width_mm": 2.8,
+  "height_mm": 1,
+  "embed_mm": 0.3,
+  "pitch_mm": 5,
+  "corner_radius_mm": 1
+}

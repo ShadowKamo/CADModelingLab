@@ -1,0 +1,9 @@
+{
+  "materials": {
+    "curved_handle": "painted_metal",
+    "open_tray": "cast_metal",
+    "profile_sample": "painted_metal",
+    "transition_cover": "polymer",
+    "turned_knob": "machined_metal"
+  }
+}

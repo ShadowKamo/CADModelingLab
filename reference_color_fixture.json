@@ -1,0 +1,13 @@
+{
+  "patches": {
+    "painted_metal": {
+      "file": "front.png",
+      "bounds_px": [
+        110,
+        175,
+        250,
+        205
+      ]
+    }
+  }
+}

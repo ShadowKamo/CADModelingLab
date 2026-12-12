@@ -1,0 +1,13 @@
+{
+  "target": "runs/scoped_target_01",
+  "runs": [
+    {
+      "name": "scoped_width_revision",
+      "path": "runs/tournament_01"
+    },
+    {
+      "name": "protected_component_edit",
+      "path": "runs/tournament_reject_01"
+    }
+  ]
+}

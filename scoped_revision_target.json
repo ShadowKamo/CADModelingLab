@@ -1,0 +1,65 @@
+{
+  "units": "mm",
+  "steps": [
+    {
+      "id": "panel",
+      "op": "box",
+      "size": [
+        112,
+        76,
+        24
+      ],
+      "vertical_fillet": 8
+    },
+    {
+      "id": "label",
+      "op": "box",
+      "size": [
+        72,
+        38,
+        3
+      ],
+      "vertical_fillet": 5
+    },
+    {
+      "id": "label_pos",
+      "op": "translate",
+      "source": "label",
+      "offset": [
+        0,
+        0,
+        12.5
+      ]
+    },
+    {
+      "id": "finished",
+      "op": "union",
+      "left": "panel",
+      "right": "label_pos"
+    },
+    {
+      "id": "marker",
+      "op": "box",
+      "size": [
+        8,
+        12,
+        8
+      ],
+      "vertical_fillet": 1
+    },
+    {
+      "id": "marker_pos",
+      "op": "translate",
+      "source": "marker",
+      "offset": [
+        65,
+        0,
+        0
+      ]
+    }
+  ],
+  "outputs": {
+    "decorative_panel": "finished",
+    "protected_marker": "marker_pos"
+  }
+}

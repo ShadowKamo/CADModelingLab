@@ -1,0 +1,222 @@
+﻿{
+    "units":  "mm",
+    "description":  "Decorative industrial fixture samples, spaced apart for independent surface inspection",
+    "steps":  [
+                  {
+                      "id":  "profile",
+                      "op":  "extrude_profile",
+                      "profile":  {
+                                      "kind":  "polygon",
+                                      "points":  [
+                                                     [
+                                                         -32,
+                                                         -20
+                                                     ],
+                                                     [
+                                                         24,
+                                                         -20
+                                                     ],
+                                                     [
+                                                         32,
+                                                         -12
+                                                     ],
+                                                     [
+                                                         32,
+                                                         12
+                                                     ],
+                                                     [
+                                                         24,
+                                                         20
+                                                     ],
+                                                     [
+                                                         -32,
+                                                         20
+                                                     ],
+                                                     [
+                                                         -22,
+                                                         0
+                                                     ]
+                                                 ]
+                                  },
+                      "height":  12
+                  },
+                  {
+                      "id":  "turned",
+                      "op":  "revolve_profile",
+                      "points":  [
+                                     [
+                                         0,
+                                         0
+                                     ],
+                                     [
+                                         22,
+                                         0
+                                     ],
+                                     [
+                                         22,
+                                         5
+                                     ],
+                                     [
+                                         15,
+                                         8
+                                     ],
+                                     [
+                                         12,
+                                         22
+                                     ],
+                                     [
+                                         18,
+                                         25
+                                     ],
+                                     [
+                                         18,
+                                         30
+                                     ],
+                                     [
+                                         0,
+                                         30
+                                     ]
+                                 ]
+                  },
+                  {
+                      "id":  "turned_pos",
+                      "op":  "translate",
+                      "source":  "turned",
+                      "offset":  [
+                                     85,
+                                     0,
+                                     0
+                                 ]
+                  },
+                  {
+                      "id":  "lofted",
+                      "op":  "loft_profiles",
+                      "sections":  [
+                                       {
+                                           "z":  0,
+                                           "profile":  {
+                                                           "kind":  "ellipse",
+                                                           "rx":  26,
+                                                           "ry":  18
+                                                       }
+                                       },
+                                       {
+                                           "z":  15,
+                                           "profile":  {
+                                                           "kind":  "ellipse",
+                                                           "rx":  22,
+                                                           "ry":  15
+                                                       }
+                                       },
+                                       {
+                                           "z":  35,
+                                           "profile":  {
+                                                           "kind":  "ellipse",
+                                                           "rx":  13,
+                                                           "ry":  11
+                                                       }
+                                       }
+                                   ]
+                  },
+                  {
+                      "id":  "lofted_pos",
+                      "op":  "translate",
+                      "source":  "lofted",
+                      "offset":  [
+                                     165,
+                                     0,
+                                     0
+                                 ]
+                  },
+                  {
+                      "id":  "curved",
+                      "op":  "sweep_circle",
+                      "radius":  4,
+                      "path":  [
+                                   [
+                                       0,
+                                       0,
+                                       0
+                                   ],
+                                   [
+                                       20,
+                                       0,
+                                       0
+                                   ],
+                                   [
+                                       40,
+                                       15,
+                                       0
+                                   ],
+                                   [
+                                       40,
+                                       35,
+                                       12
+                                   ]
+                               ]
+                  },
+                  {
+                      "id":  "curved_pos",
+                      "op":  "translate",
+                      "source":  "curved",
+                      "offset":  [
+                                     220,
+                                     0,
+                                     0
+                                 ]
+                  },
+                  {
+                      "id":  "shell_blank",
+                      "op":  "box",
+                      "size":  [
+                                   58,
+                                   45,
+                                   24
+                               ],
+                      "vertical_fillet":  5
+                  },
+                  {
+                      "op":  "box",
+                      "id":  "tray_inner",
+                      "size":  [
+                                   54,
+                                   41,
+                                   24
+                               ],
+                      "vertical_fillet":  3
+                  },
+                  {
+                      "source":  "tray_inner",
+                      "offset":  [
+                                     0,
+                                     0,
+                                     2
+                                 ],
+                      "op":  "translate",
+                      "id":  "tray_inner_pos"
+                  },
+                  {
+                      "left":  "shell_blank",
+                      "right":  "tray_inner_pos",
+                      "op":  "cut",
+                      "id":  "tray"
+                  },
+                  {
+                      "source":  "tray",
+                      "offset":  [
+                                     310,
+                                     0,
+                                     12
+                                 ],
+                      "op":  "translate",
+                      "id":  "tray_pos"
+                  }
+              ],
+    "outputs":  {
+                    "profile_sample":  "profile",
+                    "turned_knob":  "turned_pos",
+                    "transition_cover":  "lofted_pos",
+                    "curved_handle":  "curved_pos",
+                    "open_tray":  "tray_pos"
+                }
+}

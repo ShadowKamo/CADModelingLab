@@ -1,0 +1,83 @@
+{
+  "units": "mm",
+  "description": "Decorative cast equipment base with recessed label panel and raised bosses",
+  "steps": [
+    {
+      "id": "base",
+      "op": "box",
+      "size": [
+        140,
+        90,
+        18
+      ],
+      "vertical_fillet": 8
+    },
+    {
+      "id": "pocket",
+      "op": "box",
+      "size": [
+        82,
+        34,
+        5
+      ],
+      "vertical_fillet": 4
+    },
+    {
+      "id": "pocket_position",
+      "op": "translate",
+      "source": "pocket",
+      "offset": [
+        0,
+        0,
+        9
+      ]
+    },
+    {
+      "id": "recessed",
+      "op": "cut",
+      "left": "base",
+      "right": "pocket_position"
+    },
+    {
+      "id": "boss",
+      "op": "cylinder",
+      "radius": 9,
+      "height": 6
+    },
+    {
+      "id": "boss_a",
+      "op": "translate",
+      "source": "boss",
+      "offset": [
+        -48,
+        24,
+        8
+      ]
+    },
+    {
+      "id": "boss_b",
+      "op": "translate",
+      "source": "boss",
+      "offset": [
+        48,
+        24,
+        8
+      ]
+    },
+    {
+      "id": "one_boss",
+      "op": "union",
+      "left": "recessed",
+      "right": "boss_a"
+    },
+    {
+      "id": "finished",
+      "op": "union",
+      "left": "one_boss",
+      "right": "boss_b"
+    }
+  ],
+  "outputs": {
+    "equipment_base": "finished"
+  }
+}

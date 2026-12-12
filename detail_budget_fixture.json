@@ -1,0 +1,36 @@
+{
+  "vertical_fov_deg": 65,
+  "viewport_height_px": 1080,
+  "nearest_review_distance_m": 0.7,
+  "features": [
+    {
+      "name": "outer cover edge",
+      "width_mm": 8,
+      "relief_mm": 1,
+      "silhouette_or_contact_critical": true
+    },
+    {
+      "name": "large decorative rib",
+      "width_mm": 8,
+      "relief_mm": 3,
+      "silhouette_or_contact_critical": false
+    },
+    {
+      "name": "shallow embossed detail",
+      "width_mm": 4,
+      "relief_mm": 0.6,
+      "silhouette_or_contact_critical": false
+    },
+    {
+      "name": "cast grain",
+      "width_mm": 0.2,
+      "relief_mm": 0.02,
+      "silhouette_or_contact_critical": false
+    },
+    {
+      "name": "unknown feature",
+      "width_mm": 0.5,
+      "relief_mm": 0.1
+    }
+  ]
+}
