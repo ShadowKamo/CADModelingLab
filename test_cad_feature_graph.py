@@ -19,6 +19,7 @@ class FeatureGraphTests(unittest.TestCase):
     def test_forward_dependency(self):
         a=read("reference_fit_target.json");a["steps"].reverse()
         with self.assertRaises(ValueError):graph(a)
+    @unittest.skipUnless(all((ROOT/p).is_file() for p in ("runs/discrepancy_01/result.json", "runs/discrepancy_winner_01/result.json")), "Historical run fixtures not distributed")
     def test_mismatch_regions(self):
         a=read("runs/discrepancy_01/result.json");b=read("runs/discrepancy_winner_01/result.json")
         self.assertEqual(sum(len(v["regions"]) for v in a["views"].values()),9)

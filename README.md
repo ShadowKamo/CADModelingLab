@@ -17,3 +17,5 @@ See TOOLKIT_GUIDE.md for detailed schemas and usage. Adjust local Blender paths 
 
 ## Status
 Experimental source snapshot. Historical renders, binaries, virtual environments, private reference images, logs and production project data excluded. Some integration experiments require external inputs. No open-source license selected yet.
+
+The quick-start test selection skips three historical-run checks when their fixtures are absent. Other integration tests may require locally generated artifacts.
